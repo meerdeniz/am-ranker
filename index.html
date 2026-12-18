@@ -83,51 +83,51 @@
 
     <!-- Header / Navigation -->
     <header class="sticky top-0 z-30 bg-zinc-950/80 backdrop-blur-md border-b border-zinc-800/80">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-            <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-lg bg-zinc-900 border border-zinc-700 flex items-center justify-center shrink-0">
-                    <svg class="w-6 h-6 text-white" viewBox="0 0 100 40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+            <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-zinc-900 border border-zinc-700 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" viewBox="0 0 100 40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M5 20 C 15 20, 18 5, 25 5 C 32 5, 35 35, 42 35 C 48 35, 50 15, 50 20 C 50 25, 52 5, 58 5 C 65 5, 68 35, 75 35 C 82 35, 85 20, 95 20"/>
                     </svg>
                 </div>
-                <div>
-                    <h1 class="font-bold text-base sm:text-lg tracking-tight leading-tight text-white">Arctic Monkeys</h1>
-                    <p class="text-[11px] sm:text-xs text-zinc-400 font-medium">Head-to-Head Song Ranker</p>
+                <div class="min-w-0">
+                    <h1 class="font-bold text-sm sm:text-lg tracking-tight leading-tight text-white truncate">Arctic Monkeys</h1>
+                    <p class="hidden sm:block text-xs text-zinc-400 font-medium">Head-to-Head Song Ranker</p>
                 </div>
             </div>
 
-            <comment-tag id="1"><div class="flex items-center gap-2">
-                <button id="btn-friends" onclick="openFriendsModal()" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 transition-colors flex items-center gap-2">
-                    <span id="friends-dot" class="w-2 h-2 rounded-full bg-zinc-500"></span>
-                    <span id="friends-label">Freunde-Sync</span>
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button id="btn-friends" onclick="openFriendsModal()" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 transition-colors flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <span id="friends-dot" class="w-2 h-2 rounded-full bg-zinc-500 shrink-0"></span>
+                    <span id="friends-label" class="max-w-[72px] sm:max-w-none truncate">Sync</span>
                 </button>
-                <div class="flex items-center bg-zinc-900/90 p-1 rounded-xl border border-zinc-800">
-                    <button id="tab-battle" onclick="switchView('battle')" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-zinc-800 text-white shadow-sm">
+                <div class="flex items-center bg-zinc-900/90 p-0.5 sm:p-1 rounded-xl border border-zinc-800 shrink-0">
+                    <button id="tab-battle" onclick="switchView('battle')" class="px-2.5 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-zinc-800 text-white shadow-sm">
                         Duell
                     </button>
-                    <button id="tab-ranking" onclick="switchView('ranking')" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-zinc-400 hover:text-white flex items-center gap-1.5">
+                    <button id="tab-ranking" onclick="switchView('ranking')" class="px-2.5 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-zinc-400 hover:text-white flex items-center gap-1 sm:gap-1.5">
                         <span>Rangliste</span>
                         <span id="badge-count" class="px-1.5 py-0.5 text-[10px] rounded-full bg-zinc-800 text-zinc-300">0</span>
                     </button>
                 </div>
-            </div></comment-tag id="1" text="Auf dem iPhone wirkt die rechte Header-Hälfte schnell eng, weil Freunde-Sync und beide Tabs nebeneinander stehen. Nutze shrink-0, kompaktere Mobile-Abstände (gap-1.5 px-2.5) und blende den Untertitel der Marke unter sm aus, damit nichts gequetscht wird." type="suggestion">
+            </div>
         </div>
     </header>
 
     <!-- Main Content Container -->
-    <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 flex flex-col">
+    <main class="flex-1 w-full max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-10 flex flex-col">
 
         <!-- VIEW 1: BATTLE -->
         <section id="view-battle" class="flex-1 flex flex-col justify-center">
-            <comment-tag id="2"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 mb-4 sm:mb-8">
                 <div>
-                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Welcher Song ist besser?</h2>
-                    <p class="text-sm text-zinc-400 mt-0.5">Klicke auf deinen Favoriten oder nutze die <kbd class="px-1.5 py-0.5 text-xs bg-zinc-800 border border-zinc-700 rounded text-zinc-300">←</kbd> / <kbd class="px-1.5 py-0.5 text-xs bg-zinc-800 border border-zinc-700 rounded text-zinc-300">→</kbd> Pfeiltasten.</p>
+                    <h2 class="text-lg sm:text-2xl font-bold text-white tracking-tight">Welcher Song ist besser?</h2>
+                    <p class="hidden sm:block text-sm text-zinc-400 mt-0.5">Klicke auf deinen Favoriten oder nutze die <kbd class="px-1.5 py-0.5 text-xs bg-zinc-800 border border-zinc-700 rounded text-zinc-300">←</kbd> / <kbd class="px-1.5 py-0.5 text-xs bg-zinc-800 border border-zinc-700 rounded text-zinc-300">→</kbd> Pfeiltasten.</p>
                 </div>
 
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-2 w-full sm:w-auto">
                     <label for="album-filter" class="text-xs text-zinc-400 font-medium hidden sm:inline">Pool:</label>
-                    <select id="album-filter" onchange="changeFilter()" class="bg-zinc-900 border border-zinc-700/80 text-zinc-200 text-xs sm:text-sm rounded-xl px-3 py-2 focus:outline-none focus:border-amber-500 transition-colors cursor-pointer">
+                    <select id="album-filter" onchange="changeFilter()" class="w-full sm:w-auto bg-zinc-900 border border-zinc-700/80 text-zinc-200 text-xs sm:text-sm rounded-xl px-3 py-2 focus:outline-none focus:border-amber-500 transition-colors cursor-pointer">
                         <option value="ALL">Alle Spotify-Songs (Alben, EPs & Singles)</option>
                         <option value="STUDIO">Nur Studioalben (80 Songs)</option>
                         <option value="WPSIATWIN">Whatever People Say I Am... (2006)</option>
@@ -140,10 +140,10 @@
                         <option value="EP_BSIDES">Nur EPs & B-Sides (Spotify)</option>
                     </select>
                 </div>
-            </div></comment-tag id="2" text="Auf dem iPhone frisst der Hilfetext mit Pfeiltasten Platz und das Select ist nicht auf volle Breite gezogen. Blende den Tastatur-Hinweis auf Touch-Geräten (hidden sm:block) aus und mache das Select w-full sm:w-auto mit kompakterem Abstand (mb-4 sm:mb-8)." type="suggestion">
+            </div>
 
-            <div class="mb-6 sm:mb-8">
-                <div class="flex justify-between text-xs text-zinc-400 mb-1.5 font-medium">
+            <div class="mb-4 sm:mb-8">
+                <div class="flex justify-between text-[11px] sm:text-xs text-zinc-400 mb-1.5 font-medium">
                     <span id="duel-stats">0 Duelle absolviert</span>
                     <span id="coverage-stats">0% der Songs mindestens 1× bewertet</span>
                 </div>
@@ -152,68 +152,68 @@
                 </div>
             </div>
 
-            <comment-tag id="3"><div id="battle-arena" class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-4 sm:gap-6 items-stretch animate-fade-in">
-                <button id="card-left" onclick="vote('left')" class="song-card group relative flex flex-col text-left bg-zinc-900/70 hover:bg-zinc-900 border border-zinc-800 hover:border-amber-500/70 rounded-2xl p-5 sm:p-6 cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-500/50">
-                    <div class="flex flex-row md:flex-col items-center md:items-start gap-4 sm:gap-5 w-full">
-                        <div id="art-left" class="w-24 h-24 sm:w-32 sm:h-32 md:w-full md:h-auto md:aspect-square rounded-xl overflow-hidden shrink-0 shadow-lg border border-white/10"></div>
+            <div id="battle-arena" class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-2.5 sm:gap-6 items-stretch animate-fade-in">
+                <button id="card-left" onclick="vote('left')" class="song-card group relative flex flex-col text-left bg-zinc-900/70 hover:bg-zinc-900 border border-zinc-800 hover:border-amber-500/70 rounded-2xl p-3.5 sm:p-6 cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-500/50">
+                    <div class="flex flex-row md:flex-col items-center md:items-start gap-3.5 sm:gap-5 w-full">
+                        <div id="art-left" class="w-20 h-20 sm:w-32 sm:h-32 md:w-full md:h-auto md:aspect-square rounded-xl overflow-hidden shrink-0 shadow-lg border border-white/10"></div>
                         <div class="flex-1 min-w-0 w-full">
-                            <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <div class="flex items-center justify-between gap-2 mb-1">
                                 <span id="year-left" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700/60">2013</span>
                                 <span id="track-left" class="text-[11px] text-zinc-500 font-medium">Track 1</span>
                             </div>
-                            <h3 id="title-left" class="text-lg sm:text-2xl font-bold text-white leading-tight group-hover:text-amber-400 transition-colors truncate md:whitespace-normal">Do I Wanna Know?</h3>
-                            <p id="album-left" class="text-xs sm:text-sm text-zinc-400 mt-1 truncate">AM</p>
-                            <div class="mt-4 pt-3 border-t border-zinc-800/80 flex items-center justify-between text-xs text-zinc-500">
+                            <h3 id="title-left" class="text-base sm:text-2xl font-bold text-white leading-tight group-hover:text-amber-400 transition-colors line-clamp-2 md:line-clamp-none">Do I Wanna Know?</h3>
+                            <p id="album-left" class="text-xs sm:text-sm text-zinc-400 mt-0.5 sm:mt-1 truncate">AM</p>
+                            <div class="mt-2 sm:mt-4 pt-2 sm:pt-3 border-t border-zinc-800/80 flex items-center justify-between text-[11px] sm:text-xs text-zinc-500">
                                 <span id="length-left" class="flex items-center gap-1">⏱ 4:32</span>
                             </div>
                         </div>
                     </div>
-                    <div class="mt-4 md:mt-5 w-full py-2.5 rounded-xl bg-zinc-800/70 group-hover:bg-amber-500 text-zinc-300 group-hover:text-black font-semibold text-sm text-center transition-colors">
+                    <div class="hidden sm:block mt-4 md:mt-5 w-full py-2.5 rounded-xl bg-zinc-800/70 group-hover:bg-amber-500 text-zinc-300 group-hover:text-black font-semibold text-sm text-center transition-colors">
                         Diesen Song wählen
                     </div>
                 </button>
 
-                <div class="flex md:flex-col items-center justify-center py-1 md:py-0 gap-3">
+                <div class="flex md:flex-col items-center justify-center py-0.5 md:py-0 gap-2.5 sm:gap-3">
                     <div class="h-px w-full md:w-px md:h-16 bg-zinc-800"></div>
-                    <span class="px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-700 text-xs font-black tracking-widest text-zinc-400 uppercase shadow-md">VS</span>
+                    <span class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-zinc-900 border border-zinc-700 text-[10px] sm:text-xs font-black tracking-widest text-zinc-400 uppercase shadow-md">VS</span>
                     <div class="h-px w-full md:w-px md:h-16 bg-zinc-800"></div>
                 </div>
 
-                <button id="card-right" onclick="vote('right')" class="song-card group relative flex flex-col text-left bg-zinc-900/70 hover:bg-zinc-900 border border-zinc-800 hover:border-amber-500/70 rounded-2xl p-5 sm:p-6 cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-500/50">
-                    <div class="flex flex-row md:flex-col items-center md:items-start gap-4 sm:gap-5 w-full">
-                        <div id="art-right" class="w-24 h-24 sm:w-32 sm:h-32 md:w-full md:h-auto md:aspect-square rounded-xl overflow-hidden shrink-0 shadow-lg border border-white/10"></div>
+                <button id="card-right" onclick="vote('right')" class="song-card group relative flex flex-col text-left bg-zinc-900/70 hover:bg-zinc-900 border border-zinc-800 hover:border-amber-500/70 rounded-2xl p-3.5 sm:p-6 cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-500/50">
+                    <div class="flex flex-row md:flex-col items-center md:items-start gap-3.5 sm:gap-5 w-full">
+                        <div id="art-right" class="w-20 h-20 sm:w-32 sm:h-32 md:w-full md:h-auto md:aspect-square rounded-xl overflow-hidden shrink-0 shadow-lg border border-white/10"></div>
                         <div class="flex-1 min-w-0 w-full">
-                            <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <div class="flex items-center justify-between gap-2 mb-1">
                                 <span id="year-right" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700/60">2007</span>
                                 <span id="track-right" class="text-[11px] text-zinc-500 font-medium">Track 12</span>
                             </div>
-                            <h3 id="title-right" class="text-lg sm:text-2xl font-bold text-white leading-tight group-hover:text-amber-400 transition-colors truncate md:whitespace-normal">505</h3>
-                            <p id="album-right" class="text-xs sm:text-sm text-zinc-400 mt-1 truncate">Favourite Worst Nightmare</p>
-                            <div class="mt-4 pt-3 border-t border-zinc-800/80 flex items-center justify-between text-xs text-zinc-500">
+                            <h3 id="title-right" class="text-base sm:text-2xl font-bold text-white leading-tight group-hover:text-amber-400 transition-colors line-clamp-2 md:line-clamp-none">505</h3>
+                            <p id="album-right" class="text-xs sm:text-sm text-zinc-400 mt-0.5 sm:mt-1 truncate">Favourite Worst Nightmare</p>
+                            <div class="mt-2 sm:mt-4 pt-2 sm:pt-3 border-t border-zinc-800/80 flex items-center justify-between text-[11px] sm:text-xs text-zinc-500">
                                 <span id="length-right" class="flex items-center gap-1">⏱ 4:13</span>
                             </div>
                         </div>
                     </div>
-                    <div class="mt-4 md:mt-5 w-full py-2.5 rounded-xl bg-zinc-800/70 group-hover:bg-amber-500 text-zinc-300 group-hover:text-black font-semibold text-sm text-center transition-colors">
+                    <div class="hidden sm:block mt-4 md:mt-5 w-full py-2.5 rounded-xl bg-zinc-800/70 group-hover:bg-amber-500 text-zinc-300 group-hover:text-black font-semibold text-sm text-center transition-colors">
                         Diesen Song wählen
                     </div>
                 </button>
-            </div></comment-tag id="3" text="Im Hochformat auf dem iPhone wirken beide Karten mit p-5 und dem zusätzlichen CTA-Balken recht hoch. Mache die Karten kompakter (p-3.5 sm:p-6, Cover w-20 h-20 sm:w-32 sm:h-32), lasse den Songtitel auf Mobile 2 Zeilen zu (line-clamp-2) und mache den VS-Trenner flacher (gap-2.5)." type="suggestion">
+            </div>
 
-            <comment-tag id="4"><div class="mt-6 sm:mt-8 flex flex-wrap items-center justify-center gap-3">
-                <button onclick="undoLastVote()" id="btn-undo" disabled class="px-4 py-2.5 rounded-xl text-sm font-medium bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center gap-2">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"/></svg>
-                    Rückgängig
+            <div class="mt-5 sm:mt-8 grid grid-cols-3 w-full max-w-md mx-auto sm:max-w-none sm:flex sm:w-auto items-center justify-center gap-2 sm:gap-3">
+                <button onclick="undoLastVote()" id="btn-undo" disabled class="px-2 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-1.5 sm:gap-2">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"/></svg>
+                    <span class="truncate">Zurück</span>
                 </button>
-                <button onclick="vote('tie')" class="px-5 py-2.5 rounded-xl text-sm font-medium bg-zinc-900 border border-zinc-700 text-zinc-200 hover:bg-zinc-800 hover:text-white transition-all flex items-center gap-2">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 9h16M4 15h16"/></svg>
-                    Unentschieden (Gleich gut)
+                <button onclick="vote('tie')" class="px-2 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-zinc-900 border border-zinc-700 text-zinc-200 hover:bg-zinc-800 hover:text-white transition-all flex items-center justify-center gap-1.5 sm:gap-2">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 9h16M4 15h16"/></svg>
+                    <span class="truncate">Gleich</span>
                 </button>
-                <button id="btn-skip" onclick="skipMatchup()" title="Song unbekannt? Runde überspringen (Taste S)" class="px-4 py-2.5 rounded-xl text-sm font-medium bg-amber-500/10 border border-amber-500/40 text-amber-300 hover:bg-amber-500/20 hover:text-amber-200 transition-all flex items-center gap-2">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7"/></svg>
-                    Skip
+                <button id="btn-skip" onclick="skipMatchup()" title="Song unbekannt? Runde überspringen (Taste S)" class="px-2 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-amber-500/10 border border-amber-500/40 text-amber-300 hover:bg-amber-500/20 hover:text-amber-200 transition-all flex items-center justify-center gap-1.5 sm:gap-2">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7"/></svg>
+                    <span class="truncate">Skip</span>
                 </button>
-            </div></comment-tag id="4" text="Auf dem iPhone ist die Aktionsleiste mit einem 3-Spalten-Grid (grid-cols-3 w-full max-w-md sm:flex sm:w-auto) besser erreichbar, damit Unentschieden nicht allein in die nächste Zeile rutscht und alle Daumenziele gleich groß sind." type="suggestion">
+            </div>
         </section>
 
         <!-- VIEW 2: RANKING -->
@@ -252,22 +252,22 @@
                 </select>
             </div>
 
-            <comment-tag id="5"><div class="bg-zinc-900/60 border border-zinc-800 rounded-2xl overflow-hidden">
+            <div class="bg-zinc-900/60 border border-zinc-800 rounded-2xl overflow-hidden">
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>
                             <tr class="border-b border-zinc-800 text-[11px] uppercase tracking-wider text-zinc-500 bg-zinc-950/50">
-                                <th class="py-3 px-4 text-center w-14">#</th>
-                                <th class="py-3 px-4">Song / Album</th>
-                                <th data-stat-col class="py-3 px-4 hidden text-center">Duelle</th>
-                                <th data-stat-col class="py-3 px-4 hidden text-center">S / U / N</th>
-                                <th data-stat-col class="py-3 px-4 hidden text-right">Elo</th>
+                                <th class="py-3 px-2.5 sm:px-4 text-center w-10 sm:w-14">#</th>
+                                <th class="py-3 px-2.5 sm:px-4">Song / Album</th>
+                                <th data-stat-col class="py-3 px-2.5 sm:px-4 hidden text-center">Duelle</th>
+                                <th data-stat-col class="py-3 px-2.5 sm:px-4 hidden text-center">S / U / N</th>
+                                <th data-stat-col class="py-3 px-2.5 sm:px-4 hidden text-right">Elo</th>
                             </tr>
                         </thead>
                         <tbody id="ranking-body" class="divide-y divide-zinc-800/60 text-sm"></tbody>
                     </table>
                 </div>
-            </div></comment-tag id="5" text="In der Rangliste begrenzen feste max-w-[190px] den Songtitel auf dem iPhone unnötig stark, während px-4 viel Breite kostet. Nutze px-2.5 sm:px-4 und flex-1 statt fester schmaler max-w-Werte, damit Titel und Tier-Badge sauber nebeneinander passen." type="suggestion">
+            </div>
         </section>
     </main>
 
@@ -327,8 +327,8 @@
         const SPOTIFY_ALBUM_URLS = {
             'WPSIATWIN': 'https://open.spotify.com/album/50Zz8CkIhATKUlQMbHO3k1',
             'FWN': 'https://open.spotify.com/album/1XkGORuUX2QGOEIL4EbJKm',
-            'Humbug': 'https://open.spotify.com/album/5IEoiwkThhquSMBANhC3rP',
-            'SIAS': 'https://open.spotify.com/album/2ym25aL3m5t476d9jH5G5z',
+            'Humbug': 'https://open.spotify.com/intl-de/album/5IEoiwkThhRmSMBANhpxl2?si=K5BZU7GiQnqQpGRDxBxkTQ',
+            'SIAS': 'https://open.spotify.com/intl-de/album/2ym2jcqckXqWeTDoxz3Kst?si=_-OodYf3SLugQ62_9b5XaA',
             'AM': 'https://open.spotify.com/album/78bpIziExqiI9qztvNFlQu',
             'TBHC': 'https://open.spotify.com/album/7v6FNgLDS8KmaWA1amUtqe',
             'The Car': 'https://open.spotify.com/album/2GRO8Q766H8e48w4X7e8xH',
@@ -351,7 +351,7 @@
             'EP_TBHC_SINGLE': 'https://open.spotify.com/intl-de/album/6gx8diiCmRQn9wkINjd0BJ?si=hXdc6B-hTeSehBb4_Nxe5w'
         };
 
-        const COVER_CACHE_KEY = 'am_cover_cache_v5';
+        const COVER_CACHE_KEY = 'am_cover_cache_v6';
         const COVER_CACHE = {};
 
         function loadCoverCache() {
@@ -698,12 +698,12 @@
             const hasCfg = Boolean(friendsCfg.binId && friendsCfg.apiKey && friendsCfg.name);
 
             if (hasCfg) {
-                dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
                 label.textContent = friendsCfg.name;
                 status.textContent = statusMsg || `Slot „${friendsCfg.name}“ aktiv.`;
             } else {
-                dot.className = 'w-2 h-2 rounded-full bg-zinc-500';
-                label.textContent = 'Freunde-Sync';
+                dot.className = 'w-2 h-2 rounded-full bg-zinc-500 shrink-0';
+                label.textContent = 'Sync';
                 status.textContent = statusMsg || 'Gib einfach deinen Namen ein, um deinen Stand zu laden oder zu speichern.';
             }
 
@@ -1037,28 +1037,28 @@
                 const tier = getTierInfo(rank, totalSongs);
                 if (tier.key !== currentTierKey) {
                     currentTierKey = tier.key;
-                    html += `<tr class="bg-zinc-950/90 border-t border-zinc-800"><td colspan="${colCount}" class="py-2.5 px-4"><div class="flex items-center justify-between gap-2"><div class="flex items-center gap-2.5"><span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-md text-xs font-extrabold tracking-wide border ${tier.badgeClass}">${tier.label}</span><span class="text-xs text-zinc-400">${tier.desc}</span></div><span class="text-[11px] text-zinc-500 font-mono">ab #${rank}</span></div></td></tr>`;
+                    html += `<tr class="bg-zinc-950/90 border-t border-zinc-800"><td colspan="${colCount}" class="py-2.5 px-2.5 sm:px-4"><div class="flex items-center justify-between gap-2"><div class="flex items-center gap-2.5"><span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-md text-xs font-extrabold tracking-wide border ${tier.badgeClass}">${tier.label}</span><span class="text-xs text-zinc-400">${tier.desc}</span></div><span class="text-[11px] text-zinc-500 font-mono">ab #${rank}</span></div></td></tr>`;
                 }
 
                 const statsCells = showStats ? `
-                    <td class="py-3 px-4 hidden sm:table-cell text-center text-zinc-400 font-mono text-xs">${song.matches}</td>
-                    <td class="py-3 px-4 hidden sm:table-cell text-center text-zinc-400 font-mono text-xs">${song.wins} / ${song.ties} / ${song.losses}</td>
-                    <td class="py-3 px-4 text-right font-mono font-bold ${song.elo > BASE_ELO ? 'text-amber-400' : (song.elo < BASE_ELO ? 'text-zinc-500' : 'text-zinc-300')}">${song.elo}</td>
+                    <td class="py-3 px-2.5 sm:px-4 hidden sm:table-cell text-center text-zinc-400 font-mono text-xs">${song.matches}</td>
+                    <td class="py-3 px-2.5 sm:px-4 hidden sm:table-cell text-center text-zinc-400 font-mono text-xs">${song.wins} / ${song.ties} / ${song.losses}</td>
+                    <td class="py-3 px-2.5 sm:px-4 text-right font-mono font-bold ${song.elo > BASE_ELO ? 'text-amber-400' : (song.elo < BASE_ELO ? 'text-zinc-500' : 'text-zinc-300')}">${song.elo}</td>
                 ` : '';
 
                 html += `
                     <tr class="hover:bg-zinc-800/40 transition-colors">
-                        <td class="py-3 px-4 text-center"><span class="text-zinc-500 font-mono text-xs">${rank}</span></td>
-                        <td class="py-3 px-4">
-                            <div class="flex items-center justify-between gap-3">
-                                <div class="flex items-center gap-3 min-w-0">
+                        <td class="py-2.5 sm:py-3 px-2.5 sm:px-4 text-center"><span class="text-zinc-500 font-mono text-xs">${rank}</span></td>
+                        <td class="py-2.5 sm:py-3 px-2.5 sm:px-4">
+                            <div class="flex items-center justify-between gap-2 sm:gap-3 min-w-0">
+                                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
                                     <div class="w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-white/10">${getAlbumArtHTML(song)}</div>
-                                    <div class="min-w-0">
-                                        <div class="font-semibold text-white truncate max-w-[190px] sm:max-w-md">${song.title}</div>
-                                        <div class="text-xs text-zinc-400 truncate max-w-[220px] sm:max-w-md">${song.album} · ${song.year}</div>
+                                    <div class="min-w-0 flex-1">
+                                        <div class="font-semibold text-white truncate">${song.title}</div>
+                                        <div class="text-xs text-zinc-400 truncate">${song.album} · ${song.year}</div>
                                     </div>
                                 </div>
-                                <span class="shrink-0 px-2 py-0.5 rounded text-[10px] font-bold border ${tier.badgeClass}">${tier.key}-Tier</span>
+                                <span class="shrink-0 px-1.5 sm:px-2 py-0.5 rounded text-[10px] font-bold border ${tier.badgeClass}">${tier.key}-Tier</span>
                             </div>
                         </td>
                         ${statsCells}
@@ -1081,8 +1081,8 @@
             document.getElementById('view-battle').classList.toggle('flex', isBattle);
             document.getElementById('view-ranking').classList.toggle('hidden', isBattle);
             document.getElementById('view-ranking').classList.toggle('flex', !isBattle);
-            document.getElementById('tab-battle').className = isBattle ? 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-zinc-800 text-white shadow-sm' : 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-zinc-400 hover:text-white';
-            document.getElementById('tab-ranking').className = !isBattle ? 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-zinc-800 text-white shadow-sm flex items-center gap-1.5' : 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-zinc-400 hover:text-white flex items-center gap-1.5';
+            document.getElementById('tab-battle').className = isBattle ? 'px-2.5 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-zinc-800 text-white shadow-sm' : 'px-2.5 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-zinc-400 hover:text-white';
+            document.getElementById('tab-ranking').className = !isBattle ? 'px-2.5 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-zinc-800 text-white shadow-sm flex items-center gap-1 sm:gap-1.5' : 'px-2.5 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-zinc-400 hover:text-white flex items-center gap-1 sm:gap-1.5';
             if (!isBattle) renderRanking();
         }
 
