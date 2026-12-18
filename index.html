@@ -96,7 +96,7 @@
                 </div>
             </div>
 
-            <div class="flex items-center gap-2">
+            <comment-tag id="1"><div class="flex items-center gap-2">
                 <button id="btn-friends" onclick="openFriendsModal()" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 transition-colors flex items-center gap-2">
                     <span id="friends-dot" class="w-2 h-2 rounded-full bg-zinc-500"></span>
                     <span id="friends-label">Freunde-Sync</span>
@@ -110,7 +110,7 @@
                         <span id="badge-count" class="px-1.5 py-0.5 text-[10px] rounded-full bg-zinc-800 text-zinc-300">0</span>
                     </button>
                 </div>
-            </div>
+            </div></comment-tag id="1" text="Auf dem iPhone wirkt die rechte Header-Hälfte schnell eng, weil Freunde-Sync und beide Tabs nebeneinander stehen. Nutze shrink-0, kompaktere Mobile-Abstände (gap-1.5 px-2.5) und blende den Untertitel der Marke unter sm aus, damit nichts gequetscht wird." type="suggestion">
         </div>
     </header>
 
@@ -119,7 +119,7 @@
 
         <!-- VIEW 1: BATTLE -->
         <section id="view-battle" class="flex-1 flex flex-col justify-center">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8">
+            <comment-tag id="2"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8">
                 <div>
                     <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Welcher Song ist besser?</h2>
                     <p class="text-sm text-zinc-400 mt-0.5">Klicke auf deinen Favoriten oder nutze die <kbd class="px-1.5 py-0.5 text-xs bg-zinc-800 border border-zinc-700 rounded text-zinc-300">←</kbd> / <kbd class="px-1.5 py-0.5 text-xs bg-zinc-800 border border-zinc-700 rounded text-zinc-300">→</kbd> Pfeiltasten.</p>
@@ -140,7 +140,7 @@
                         <option value="EP_BSIDES">Nur EPs & B-Sides (Spotify)</option>
                     </select>
                 </div>
-            </div>
+            </div></comment-tag id="2" text="Auf dem iPhone frisst der Hilfetext mit Pfeiltasten Platz und das Select ist nicht auf volle Breite gezogen. Blende den Tastatur-Hinweis auf Touch-Geräten (hidden sm:block) aus und mache das Select w-full sm:w-auto mit kompakterem Abstand (mb-4 sm:mb-8)." type="suggestion">
 
             <div class="mb-6 sm:mb-8">
                 <div class="flex justify-between text-xs text-zinc-400 mb-1.5 font-medium">
@@ -152,7 +152,7 @@
                 </div>
             </div>
 
-            <div id="battle-arena" class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-4 sm:gap-6 items-stretch animate-fade-in">
+            <comment-tag id="3"><div id="battle-arena" class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-4 sm:gap-6 items-stretch animate-fade-in">
                 <button id="card-left" onclick="vote('left')" class="song-card group relative flex flex-col text-left bg-zinc-900/70 hover:bg-zinc-900 border border-zinc-800 hover:border-amber-500/70 rounded-2xl p-5 sm:p-6 cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-500/50">
                     <div class="flex flex-row md:flex-col items-center md:items-start gap-4 sm:gap-5 w-full">
                         <div id="art-left" class="w-24 h-24 sm:w-32 sm:h-32 md:w-full md:h-auto md:aspect-square rounded-xl overflow-hidden shrink-0 shadow-lg border border-white/10"></div>
@@ -198,9 +198,9 @@
                         Diesen Song wählen
                     </div>
                 </button>
-            </div>
+            </div></comment-tag id="3" text="Im Hochformat auf dem iPhone wirken beide Karten mit p-5 und dem zusätzlichen CTA-Balken recht hoch. Mache die Karten kompakter (p-3.5 sm:p-6, Cover w-20 h-20 sm:w-32 sm:h-32), lasse den Songtitel auf Mobile 2 Zeilen zu (line-clamp-2) und mache den VS-Trenner flacher (gap-2.5)." type="suggestion">
 
-            <div class="mt-6 sm:mt-8 flex flex-wrap items-center justify-center gap-3">
+            <comment-tag id="4"><div class="mt-6 sm:mt-8 flex flex-wrap items-center justify-center gap-3">
                 <button onclick="undoLastVote()" id="btn-undo" disabled class="px-4 py-2.5 rounded-xl text-sm font-medium bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center gap-2">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"/></svg>
                     Rückgängig
@@ -213,7 +213,7 @@
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7"/></svg>
                     Skip
                 </button>
-            </div>
+            </div></comment-tag id="4" text="Auf dem iPhone ist die Aktionsleiste mit einem 3-Spalten-Grid (grid-cols-3 w-full max-w-md sm:flex sm:w-auto) besser erreichbar, damit Unentschieden nicht allein in die nächste Zeile rutscht und alle Daumenziele gleich groß sind." type="suggestion">
         </section>
 
         <!-- VIEW 2: RANKING -->
@@ -252,7 +252,7 @@
                 </select>
             </div>
 
-            <div class="bg-zinc-900/60 border border-zinc-800 rounded-2xl overflow-hidden">
+            <comment-tag id="5"><div class="bg-zinc-900/60 border border-zinc-800 rounded-2xl overflow-hidden">
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>
@@ -267,7 +267,7 @@
                         <tbody id="ranking-body" class="divide-y divide-zinc-800/60 text-sm"></tbody>
                     </table>
                 </div>
-            </div>
+            </div></comment-tag id="5" text="In der Rangliste begrenzen feste max-w-[190px] den Songtitel auf dem iPhone unnötig stark, während px-4 viel Breite kostet. Nutze px-2.5 sm:px-4 und flex-1 statt fester schmaler max-w-Werte, damit Titel und Tier-Badge sauber nebeneinander passen." type="suggestion">
         </section>
     </main>
 
