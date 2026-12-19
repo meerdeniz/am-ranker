@@ -926,33 +926,93 @@
             }
         }
 
+        function normalizeMatchText(str) {
+            return String(str || '')
+                .toLowerCase()
+                .replace(/[\u2018\u2019\u201A\u201B\u2032`]/g, "'")
+                .replace(/\s*\(.*?\)\s*/g, ' ')
+                .replace(/[^a-z0-9']+/g, ' ')
+                .trim();
+        }
+
+        function fetchDeezerPreviewJsonp(song) {
+            return new Promise((resolve) => {
+                const cbName = `dz_cb_${Date.now()}_${Math.floor(Math.random() * 100000)}`;
+                const script = document.createElement('script');
+                const timeout = setTimeout(() => {
+                    cleanup();
+                    resolve(null);
+                }, 4500);
+
+                function cleanup() {
+                    clearTimeout(timeout);
+                    delete window[cbName];
+                    if (script.parentNode) script.parentNode.removeChild(script);
+                }
+
+                window[cbName] = (data) => {
+                    cleanup();
+                    const list = Array.isArray(data?.data) ? data.data : [];
+                    const targetTitle = normalizeMatchText(song.title);
+                    const match =
+                        list.find(t => t.preview && normalizeMatchText(t.artist?.name).includes('arctic monkeys') && normalizeMatchText(t.title) === targetTitle) ||
+                        list.find(t => t.preview && normalizeMatchText(t.artist?.name).includes('arctic monkeys') && normalizeMatchText(t.title).includes(targetTitle));
+                    resolve(match?.preview || null);
+                };
+
+                const q = encodeURIComponent(`artist:"Arctic Monkeys" track:"${song.title}"`);
+                script.src = `https://api.deezer.com/search?q=${q}&limit=10&output=jsonp&callback=${cbName}`;
+                script.onerror = () => {
+                    cleanup();
+                    resolve(null);
+                };
+                document.head.appendChild(script);
+            });
+        }
+
+        async function fetchItunesPreviewUrl(song, queryTerm) {
+            const term = encodeURIComponent(queryTerm);
+            const res = await fetch(`https://itunes.apple.com/search?term=${term}&entity=song&country=DE&limit=25`);
+            if (!res.ok) return null;
+            const data = await res.json();
+            const results = Array.isArray(data.results) ? data.results : [];
+            const targetTitle = normalizeMatchText(song.title);
+            const targetAlbum = normalizeMatchText(song.album);
+
+            const byArtist = results.filter(r =>
+                r.previewUrl && normalizeMatchText(r.artistName).includes('arctic monkeys')
+            );
+
+            const exactAlbum = byArtist.find(r =>
+                normalizeMatchText(r.trackName) === targetTitle &&
+                normalizeMatchText(r.collectionName).includes(targetAlbum)
+            );
+            const exactTitle = byArtist.find(r =>
+                normalizeMatchText(r.trackName) === targetTitle
+            );
+            const partialTitle = byArtist.find(r =>
+                normalizeMatchText(r.trackName).includes(targetTitle)
+            );
+
+            return (exactAlbum || exactTitle || partialTitle)?.previewUrl || null;
+        }
+
         async function fetchPreviewUrl(song) {
             const cacheKey = `${song.title}__${song.album}`;
             if (cacheKey in PREVIEW_CACHE) return PREVIEW_CACHE[cacheKey];
 
             try {
-                const term = encodeURIComponent(`Arctic Monkeys ${song.title}`);
-                const res = await fetch(`https://itunes.apple.com/search?term=${term}&entity=song&limit=10`);
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                const data = await res.json();
-                const results = Array.isArray(data.results) ? data.results : [];
-                const targetTitle = song.title.toLowerCase().trim();
+                let url = await fetchItunesPreviewUrl(song, `Arctic Monkeys ${song.title}`);
+                if (!url) {
+                    url = await fetchItunesPreviewUrl(song, `Arctic Monkeys ${song.album}`);
+                }
+                if (!url) {
+                    url = await fetchDeezerPreviewJsonp(song);
+                }
 
-                const exact = results.find(r =>
-                    r.previewUrl &&
-                    String(r.artistName || '').toLowerCase().includes('arctic monkeys') &&
-                    String(r.trackName || '').toLowerCase().trim() === targetTitle
-                );
-                const partial = results.find(r =>
-                    r.previewUrl &&
-                    String(r.artistName || '').toLowerCase().includes('arctic monkeys') &&
-                    String(r.trackName || '').toLowerCase().includes(targetTitle)
-                );
-                const fallback = results.find(r => r.previewUrl);
-
-                const url = (exact || partial || fallback)?.previewUrl || null;
-                PREVIEW_CACHE[cacheKey] = url;
-                return url;
+                // Nur erfolgreiche URLs cachen, damit fehlgeschlagene Abrufe erneut probiert werden können
+                if (url) PREVIEW_CACHE[cacheKey] = url;
+                return url || null;
             } catch (e) {
                 console.warn('Preview fetch failed:', e);
                 return null;
