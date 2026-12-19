@@ -121,24 +121,34 @@
         <section id="view-battle" class="flex-1 flex flex-col justify-center">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 mb-4 sm:mb-8">
                 <div>
-                    <h2 class="text-lg sm:text-2xl font-bold text-white tracking-tight">Welcher Song ist besser?</h2>
-                    <p class="hidden sm:block text-sm text-zinc-400 mt-0.5">Klicke auf deinen Favoriten oder nutze die <kbd class="px-1.5 py-0.5 text-xs bg-zinc-800 border border-zinc-700 rounded text-zinc-300">←</kbd> / <kbd class="px-1.5 py-0.5 text-xs bg-zinc-800 border border-zinc-700 rounded text-zinc-300">→</kbd> Pfeiltasten.</p>
+                    <h2 id="battle-heading" class="text-lg sm:text-2xl font-bold text-white tracking-tight">Welcher Song ist besser?</h2>
+                    <p id="battle-subtitle" class="hidden sm:block text-sm text-zinc-400 mt-0.5">Klicke auf deinen Favoriten oder nutze die <kbd class="px-1.5 py-0.5 text-xs bg-zinc-800 border border-zinc-700 rounded text-zinc-300">←</kbd> / <kbd class="px-1.5 py-0.5 text-xs bg-zinc-800 border border-zinc-700 rounded text-zinc-300">→</kbd> Pfeiltasten.</p>
                 </div>
 
-                <div class="flex items-center gap-2 w-full sm:w-auto">
-                    <label for="album-filter" class="text-xs text-zinc-400 font-medium hidden sm:inline">Pool:</label>
-                    <select id="album-filter" onchange="changeFilter()" class="w-full sm:w-auto bg-zinc-900 border border-zinc-700/80 text-zinc-200 text-xs sm:text-sm rounded-xl px-3 py-2 focus:outline-none focus:border-amber-500 transition-colors cursor-pointer">
-                        <option value="ALL">Alle Spotify-Songs (Alben, EPs & Singles)</option>
-                        <option value="STUDIO">Nur Studioalben (80 Songs)</option>
-                        <option value="WPSIATWIN">Whatever People Say I Am... (2006)</option>
-                        <option value="FWN">Favourite Worst Nightmare (2007)</option>
-                        <option value="Humbug">Humbug (2009)</option>
-                        <option value="SIAS">Suck It and See (2011)</option>
-                        <option value="AM">AM (2013)</option>
-                        <option value="TBHC">Tranquility Base Hotel & Casino (2018)</option>
-                        <option value="The Car">The Car (2022)</option>
-                        <option value="EP_BSIDES">Nur EPs & B-Sides (Spotify)</option>
-                    </select>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
+                    <div class="flex items-center bg-zinc-900 p-0.5 rounded-xl border border-zinc-800 shrink-0">
+                        <button id="mode-duel" type="button" onclick="setBattleMode('duel')" class="flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-amber-500 text-black">
+                            1 vs 1
+                        </button>
+                        <button id="mode-quartet" type="button" onclick="setBattleMode('quartet')" class="flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-zinc-300 hover:text-white">
+                            Top 4
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-2 w-full sm:w-auto">
+                        <label for="album-filter" class="text-xs text-zinc-400 font-medium hidden sm:inline">Pool:</label>
+                        <select id="album-filter" onchange="changeFilter()" class="w-full sm:w-auto bg-zinc-900 border border-zinc-700/80 text-zinc-200 text-xs sm:text-sm rounded-xl px-3 py-2 focus:outline-none focus:border-amber-500 transition-colors cursor-pointer">
+                            <option value="ALL">Alle Spotify-Songs (Alben, EPs & Singles)</option>
+                            <option value="STUDIO">Nur Studioalben (80 Songs)</option>
+                            <option value="WPSIATWIN">Whatever People Say I Am... (2006)</option>
+                            <option value="FWN">Favourite Worst Nightmare (2007)</option>
+                            <option value="Humbug">Humbug (2009)</option>
+                            <option value="SIAS">Suck It and See (2011)</option>
+                            <option value="AM">AM (2013)</option>
+                            <option value="TBHC">Tranquility Base Hotel & Casino (2018)</option>
+                            <option value="The Car">The Car (2022)</option>
+                            <option value="EP_BSIDES">Nur EPs & B-Sides (Spotify)</option>
+                        </select>
+                    </div>
                 </div>
             </div>
 
@@ -206,6 +216,27 @@
                     </button>
                     <button id="preview-right" type="button" onclick="togglePreview(event, 'right')" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500/20 via-orange-500/20 to-rose-500/20 hover:from-amber-500/35 hover:via-orange-500/35 hover:to-rose-500/35 text-amber-200 border border-amber-500/40 hover:border-amber-400/70 shadow-lg shadow-amber-950/30 text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer">
                         ▶ Hörprobe
+                    </button>
+                </div>
+            </div>
+
+            <!-- QUARTET ARENA (4 SONGS, PLATZ 1 - 4) -->
+            <div id="quartet-arena" class="hidden flex-col gap-3 sm:gap-4 animate-fade-in">
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-zinc-900/70 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm">
+                    <div id="quartet-instruction" class="text-zinc-200 font-medium">
+                        Vergib <span class="text-amber-400 font-bold">Platz 1</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="quartet-selection-pill" class="px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300 text-[11px] font-mono">0 / 4 vergeben</span>
+                        <button id="btn-quartet-clear" type="button" onclick="clearQuartetOrder()" class="text-xs text-zinc-400 hover:text-white underline hidden">Zurücksetzen</button>
+                    </div>
+                </div>
+
+                <div id="quartet-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-1">
+                    <button id="btn-quartet-submit" type="button" onclick="submitQuartetRanking()" disabled class="w-full sm:w-auto px-6 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 text-black disabled:opacity-40 disabled:cursor-not-allowed shadow-lg shadow-orange-950/40 transition-all cursor-pointer">
+                        Platzierung übernehmen
                     </button>
                 </div>
             </div>
@@ -632,11 +663,16 @@
         let state = {
             songs: [],
             currentPair: [0, 1],
+            currentQuartet: [0, 1, 2, 3],
+            battleMode: 'duel',
             totalDuels: 0,
             filter: 'ALL',
             history: [],
             showStats: false
         };
+
+        // Reihenfolge der Song-IDs für Platz 1, 2, 3, 4
+        let quartetOrder = [];
 
         let friendsCfg = {
             name: '',
@@ -673,7 +709,8 @@
                 localStorage.setItem(STORAGE_KEY, JSON.stringify({
                     songs: state.songs,
                     totalDuels: state.totalDuels,
-                    filter: state.filter
+                    filter: state.filter,
+                    battleMode: state.battleMode
                 }));
             } catch (e) {}
             scheduleFriendPush();
@@ -890,14 +927,22 @@
         }
 
         // ==========================================
-        // 4. DUELS & RENDERING
+        // 4. DUELS, QUARTET (1-4) & RENDERING
         // ==========================================
         const PREVIEW_CACHE = {};
         let currentAudio = null;
         let currentPreviewSide = null;
+        let currentPreviewSongId = null;
 
-        function setPreviewButtonState(side, mode) {
-            const btn = document.getElementById(`preview-${side}`);
+        function getPreviewButtonEl(sideOrSongId) {
+            if (typeof sideOrSongId === 'string' && (sideOrSongId === 'left' || sideOrSongId === 'right')) {
+                return document.getElementById(`preview-${sideOrSongId}`);
+            }
+            return document.querySelector(`[data-preview-song-id="${sideOrSongId}"]`);
+        }
+
+        function setPreviewButtonState(sideOrSongId, mode) {
+            const btn = getPreviewButtonEl(sideOrSongId);
             if (!btn) return;
             if (mode === 'loading') {
                 btn.textContent = '⏳ Lädt…';
@@ -923,6 +968,10 @@
             if (currentPreviewSide) {
                 setPreviewButtonState(currentPreviewSide, 'idle');
                 currentPreviewSide = null;
+            }
+            if (currentPreviewSongId !== null) {
+                setPreviewButtonState(currentPreviewSongId, 'idle');
+                currentPreviewSongId = null;
             }
         }
 
@@ -1019,39 +1068,50 @@
             }
         }
 
-        async function togglePreview(event, side) {
+        async function togglePreview(event, sideOrSongId) {
             if (event) {
                 event.stopPropagation();
                 event.preventDefault();
             }
 
-            if (currentPreviewSide === side && currentAudio) {
+            const isSide = sideOrSongId === 'left' || sideOrSongId === 'right';
+            const targetSongId = isSide
+                ? (sideOrSongId === 'left' ? state.currentPair[0] : state.currentPair[1])
+                : Number(sideOrSongId);
+
+            if ((isSide && currentPreviewSide === sideOrSongId && currentAudio) ||
+                (!isSide && currentPreviewSongId === targetSongId && currentAudio)) {
                 stopPreview();
                 return;
             }
 
             stopPreview();
-            const songId = side === 'left' ? state.currentPair[0] : state.currentPair[1];
-            const song = state.songs.find(s => s.id === songId);
+            const song = state.songs.find(s => s.id === targetSongId);
             if (!song) return;
 
-            setPreviewButtonState(side, 'loading');
+            const uiKey = isSide ? sideOrSongId : targetSongId;
+            setPreviewButtonState(uiKey, 'loading');
             const url = await fetchPreviewUrl(song);
 
-            // Falls inzwischen das Duell gewechselt wurde, nicht losspielen
-            const currentIdNow = side === 'left' ? state.currentPair[0] : state.currentPair[1];
-            if (currentIdNow !== songId) return;
+            // Falls inzwischen gewechselt wurde, nicht losspielen
+            if (state.battleMode === 'duel' && isSide) {
+                const currentIdNow = sideOrSongId === 'left' ? state.currentPair[0] : state.currentPair[1];
+                if (currentIdNow !== targetSongId) return;
+            } else if (state.battleMode === 'quartet' && !state.currentQuartet.includes(targetSongId)) {
+                return;
+            }
 
             if (!url) {
-                setPreviewButtonState(side, 'unavailable');
+                setPreviewButtonState(uiKey, 'unavailable');
                 showToast('Keine Hörprobe für diesen Song gefunden');
                 return;
             }
 
             const audio = new Audio(url);
             currentAudio = audio;
-            currentPreviewSide = side;
-            setPreviewButtonState(side, 'playing');
+            currentPreviewSide = isSide ? sideOrSongId : null;
+            currentPreviewSongId = isSide ? null : targetSongId;
+            setPreviewButtonState(uiKey, 'playing');
 
             audio.addEventListener('ended', () => {
                 if (currentAudio === audio) stopPreview();
@@ -1059,7 +1119,7 @@
             audio.addEventListener('error', () => {
                 if (currentAudio === audio) {
                     stopPreview();
-                    setPreviewButtonState(side, 'unavailable');
+                    setPreviewButtonState(uiKey, 'unavailable');
                     showToast('Hörprobe konnte nicht abgespielt werden');
                 }
             });
@@ -1070,6 +1130,199 @@
                 stopPreview();
                 showToast('Wiedergabe wurde vom Browser blockiert');
             }
+        }
+        function pickNextQuartet() {
+            const pool = getFilteredPool();
+            if (pool.length <= 4) return pool.map(s => s.id);
+            const sortedByMatches = [...pool].sort((a, b) =>
+                a.matches !== b.matches ? a.matches - b.matches : Math.random() - 0.5
+            );
+            const anchor = sortedByMatches[0];
+            const others = pool
+                .filter(s => s.id !== anchor.id)
+                .sort((a, b) =>
+                    (Math.abs(a.elo - anchor.elo) + a.matches * 20 + Math.random() * 140) -
+                    (Math.abs(b.elo - anchor.elo) + b.matches * 20 + Math.random() * 140)
+                )
+                .slice(0, 3);
+            return [anchor, ...others].map(s => s.id).sort(() => Math.random() - 0.5);
+        }
+
+        function setBattleMode(mode) {
+            state.battleMode = mode === 'quartet' ? 'quartet' : 'duel';
+            saveState();
+            updateBattleModeUI();
+            if (state.battleMode === 'quartet') {
+                state.currentQuartet = pickNextQuartet();
+                quartetSelection = { bestId: null, worstId: null };
+                renderQuartet();
+            } else {
+                nextMatchup();
+            }
+        }
+
+        function updateBattleModeUI() {
+            const isQuartet = state.battleMode === 'quartet';
+            document.getElementById('mode-duel').className = !isQuartet
+                ? 'flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-amber-500 text-black'
+                : 'flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-zinc-300 hover:text-white';
+            document.getElementById('mode-quartet').className = isQuartet
+                ? 'flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-amber-500 text-black'
+                : 'flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-zinc-300 hover:text-white';
+
+            document.getElementById('battle-arena').classList.toggle('hidden', isQuartet);
+            document.getElementById('quartet-arena').classList.toggle('hidden', !isQuartet);
+            document.getElementById('quartet-arena').classList.toggle('flex', isQuartet);
+
+            document.getElementById('battle-heading').textContent = isQuartet
+                ? 'Top-4-Quartett: Bester & schwächster Song'
+                : 'Welcher Song ist besser?';
+            document.getElementById('battle-subtitle').innerHTML = isQuartet
+                ? 'Wähle zuerst deinen <span class="text-emerald-400 font-semibold">Favoriten</span> und danach den <span class="text-rose-400 font-semibold">letzten Platz</span> – das spart massig Runden.'
+                : 'Klicke auf deinen Favoriten oder nutze die <kbd class="px-1.5 py-0.5 text-xs bg-zinc-800 border border-zinc-700 rounded text-zinc-300">←</kbd> / <kbd class="px-1.5 py-0.5 text-xs bg-zinc-800 border border-zinc-700 rounded text-zinc-300">→</kbd> Pfeiltasten.';
+        }
+
+        function selectQuartetSong(songId) {
+            if (quartetSelection.bestId === songId) {
+                quartetSelection.bestId = null;
+            } else if (quartetSelection.worstId === songId) {
+                quartetSelection.worstId = null;
+            } else if (quartetSelection.bestId === null) {
+                quartetSelection.bestId = songId;
+            } else if (quartetSelection.worstId === null) {
+                quartetSelection.worstId = songId;
+            } else {
+                quartetSelection.worstId = songId;
+            }
+            renderQuartet();
+        }
+
+        function clearQuartetSelection() {
+            quartetSelection = { bestId: null, worstId: null };
+            renderQuartet();
+        }
+
+        function applyPairwiseElo(songA, songB, scoreA) {
+            const expA = expectedScore(songA.elo, songB.elo);
+            const expB = expectedScore(songB.elo, songA.elo);
+            const scoreB = 1 - scoreA;
+            songA.elo = Math.round(songA.elo + K_FACTOR * 0.65 * (scoreA - expA));
+            songB.elo = Math.round(songB.elo + K_FACTOR * 0.65 * (scoreB - expB));
+            songA.matches++;
+            songB.matches++;
+            if (scoreA > scoreB) { songA.wins++; songB.losses++; }
+            else if (scoreB > scoreA) { songB.wins++; songA.losses++; }
+            else { songA.ties++; songB.ties++; }
+        }
+
+        function submitQuartetVote() {
+            const { bestId, worstId } = quartetSelection;
+            if (bestId === null || worstId === null || bestId === worstId) return;
+
+            const songs = state.currentQuartet
+                .map(id => state.songs.find(s => s.id === id))
+                .filter(Boolean);
+            if (songs.length < 2) return;
+
+            state.history.push({
+                type: 'quartet',
+                snapshot: songs.map(s => ({
+                    id: s.id,
+                    elo: s.elo,
+                    matches: s.matches,
+                    wins: s.wins,
+                    ties: s.ties,
+                    losses: s.losses
+                })),
+                quartetIds: songs.map(s => s.id)
+            });
+            if (state.history.length > 30) state.history.shift();
+
+            const best = songs.find(s => s.id === bestId);
+            const worst = songs.find(s => s.id === worstId);
+            const middle = songs.filter(s => s.id !== bestId && s.id !== worstId);
+
+            // Best schlägt alle anderen, alle anderen schlagen Worst
+            middle.forEach(m => {
+                applyPairwiseElo(best, m, 1);
+                applyPairwiseElo(m, worst, 1);
+            });
+            applyPairwiseElo(best, worst, 1);
+
+            state.totalDuels++;
+            quartetSelection = { bestId: null, worstId: null };
+            saveState();
+
+            state.currentQuartet = pickNextQuartet();
+            renderQuartet();
+            updateProgressStats();
+            showToast('Quartett gewertet (bis zu 5 Duelle verrechnet)');
+        }
+
+        function renderQuartet() {
+            stopPreview();
+            const grid = document.getElementById('quartet-grid');
+            const songs = state.currentQuartet
+                .map(id => state.songs.find(s => s.id === id))
+                .filter(Boolean);
+
+            const { bestId, worstId } = quartetSelection;
+            const instr = document.getElementById('quartet-instruction');
+            const pill = document.getElementById('quartet-selection-pill');
+            const clearBtn = document.getElementById('btn-quartet-clear');
+            const submitBtn = document.getElementById('btn-quartet-submit');
+
+            const count = (bestId !== null ? 1 : 0) + (worstId !== null ? 1 : 0);
+            pill.textContent = `${count} / 2 gewählt`;
+            clearBtn.classList.toggle('hidden', count === 0);
+            submitBtn.disabled = !(bestId !== null && worstId !== null && bestId !== worstId);
+
+            if (bestId === null) {
+                instr.innerHTML = '1. Wähle deinen <span class="text-emerald-400 font-bold">Favoriten (#1)</span>';
+            } else if (worstId === null) {
+                instr.innerHTML = '2. Wähle den <span class="text-rose-400 font-bold">schwächsten Song (#4)</span>';
+            } else {
+                instr.innerHTML = 'Bereit! Klicke auf <span class="text-amber-300 font-bold">Quartett werten</span>.';
+            }
+
+            grid.innerHTML = songs.map((song) => {
+                const isBest = song.id === bestId;
+                const isWorst = song.id === worstId;
+                const cardClass = isBest
+                    ? 'border-emerald-400 bg-emerald-950/30 ring-2 ring-emerald-500/40'
+                    : (isWorst
+                        ? 'border-rose-400 bg-rose-950/30 ring-2 ring-rose-500/40'
+                        : 'border-zinc-800 bg-zinc-900/70 hover:border-amber-500/60');
+
+                const badgeHtml = isBest
+                    ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500 text-black">#1 FAVORIT</span>'
+                    : (isWorst
+                        ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500 text-white">#4 SCHWÄCHSTER</span>'
+                        : `<span class="text-[11px] text-zinc-500 font-medium">${song.year}</span>`);
+
+                return `
+                    <div class="flex flex-col gap-2">
+                        <button type="button" onclick="selectQuartetSong(${song.id})" class="song-card group relative flex-1 flex flex-col text-left border ${cardClass} rounded-2xl p-3.5 cursor-pointer focus:outline-none">
+                            <div class="flex flex-row sm:flex-col items-center sm:items-start gap-3 w-full">
+                                <div class="w-16 h-16 sm:w-full sm:h-auto sm:aspect-square rounded-xl overflow-hidden shrink-0 border border-white/10">
+                                    ${getAlbumArtHTML(song)}
+                                </div>
+                                <div class="flex-1 min-w-0 w-full">
+                                    <div class="flex items-center justify-between gap-2 mb-1">
+                                        ${badgeHtml}
+                                        <span class="text-[11px] text-zinc-500 font-mono">⏱ ${song.length}</span>
+                                    </div>
+                                    <h3 class="text-sm sm:text-base font-bold text-white leading-tight line-clamp-2">${song.title}</h3>
+                                    <p class="text-[11px] text-zinc-400 mt-0.5 truncate">${song.album}</p>
+                                </div>
+                            </div>
+                        </button>
+                        <button type="button" data-preview-song-id="${song.id}" onclick="togglePreview(event, ${song.id})" class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-amber-500/20 via-orange-500/20 to-rose-500/20 hover:from-amber-500/35 hover:via-orange-500/35 hover:to-rose-500/35 text-amber-200 border border-amber-500/40 hover:border-amber-400/70 shadow-lg shadow-amber-950/30 text-xs font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer">
+                            ▶ Hörprobe
+                        </button>
+                    </div>
+                `;
+            }).join('');
         }
 
         function getFilteredPool() {
@@ -1095,6 +1348,201 @@
             return 1 / (1 + Math.pow(10, (eloB - eloA) / 400));
         }
 
+        function updateProgressStats() {
+            const pool = getFilteredPool();
+            const ratedCount = pool.filter(s => s.matches > 0).length;
+            const pct = pool.length > 0 ? Math.round((ratedCount / pool.length) * 100) : 0;
+            document.getElementById('duel-stats').textContent = `${state.totalDuels} Duelle absolviert`;
+            document.getElementById('coverage-stats').textContent = `${pct}% der Songs mindestens 1× bewertet (${ratedCount}/${pool.length})`;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+            document.getElementById('badge-count').textContent = state.totalDuels;
+            document.getElementById('btn-undo').disabled = state.history.length === 0;
+        }
+
+        function pickNextQuartet() {
+            const pool = getFilteredPool();
+            if (pool.length <= 4) return pool.map(s => s.id);
+            const sortedByMatches = [...pool].sort((a, b) =>
+                a.matches !== b.matches ? a.matches - b.matches : Math.random() - 0.5
+            );
+            const anchor = sortedByMatches[0];
+            const others = pool
+                .filter(s => s.id !== anchor.id)
+                .sort((a, b) =>
+                    (Math.abs(a.elo - anchor.elo) + a.matches * 20 + Math.random() * 140) -
+                    (Math.abs(b.elo - anchor.elo) + b.matches * 20 + Math.random() * 140)
+                )
+                .slice(0, 3);
+            return [anchor, ...others].map(s => s.id).sort(() => Math.random() - 0.5);
+        }
+
+        function setBattleMode(mode) {
+            stopPreview();
+            state.battleMode = mode === 'quartet' ? 'quartet' : 'duel';
+            saveState();
+            updateBattleModeUI();
+            if (state.battleMode === 'quartet') {
+                state.currentQuartet = pickNextQuartet();
+                quartetOrder = [];
+                renderQuartet();
+                updateProgressStats();
+            } else {
+                nextMatchup();
+            }
+        }
+
+        function updateBattleModeUI() {
+            const isQuartet = state.battleMode === 'quartet';
+            document.getElementById('mode-duel').className = !isQuartet
+                ? 'flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-amber-500 text-black'
+                : 'flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-zinc-300 hover:text-white';
+            document.getElementById('mode-quartet').className = isQuartet
+                ? 'flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-amber-500 text-black'
+                : 'flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-zinc-300 hover:text-white';
+
+            document.getElementById('battle-arena').classList.toggle('hidden', isQuartet);
+            document.getElementById('quartet-arena').classList.toggle('hidden', !isQuartet);
+            document.getElementById('quartet-arena').classList.toggle('flex', isQuartet);
+
+            document.getElementById('battle-heading').textContent = isQuartet
+                ? 'Vergib Platz 1 bis 4'
+                : 'Welcher Song ist besser?';
+            document.getElementById('battle-subtitle').innerHTML = isQuartet
+                ? 'Klicke die Songs nacheinander an, um <span class="text-amber-300 font-semibold">Platz 1 → 2 → 3 → 4</span> zu vergeben. Ein Klick auf einen vergebenen Song entfernt ihn wieder.'
+                : 'Klicke auf deinen Favoriten oder nutze die <kbd class="px-1.5 py-0.5 text-xs bg-zinc-800 border border-zinc-700 rounded text-zinc-300">←</kbd> / <kbd class="px-1.5 py-0.5 text-xs bg-zinc-800 border border-zinc-700 rounded text-zinc-300">→</kbd> Pfeiltasten.';
+        }
+
+        function selectQuartetPlace(songId) {
+            const idx = quartetOrder.indexOf(songId);
+            if (idx !== -1) {
+                // Ab diesem Platz rückwärts entfernen, damit die Reihenfolge konsistent bleibt
+                quartetOrder = quartetOrder.slice(0, idx);
+            } else if (quartetOrder.length < state.currentQuartet.length) {
+                quartetOrder.push(songId);
+            }
+            renderQuartet();
+        }
+
+        function clearQuartetOrder() {
+            quartetOrder = [];
+            renderQuartet();
+        }
+
+        function applyPairwiseElo(songA, songB, scoreA, kScale = 0.55) {
+            const expA = expectedScore(songA.elo, songB.elo);
+            const expB = expectedScore(songB.elo, songA.elo);
+            const scoreB = 1 - scoreA;
+            songA.elo = Math.round(songA.elo + K_FACTOR * kScale * (scoreA - expA));
+            songB.elo = Math.round(songB.elo + K_FACTOR * kScale * (scoreB - expB));
+            if (scoreA > scoreB) { songA.wins++; songB.losses++; }
+            else if (scoreB > scoreA) { songB.wins++; songA.losses++; }
+            else { songA.ties++; songB.ties++; }
+        }
+
+        function submitQuartetRanking() {
+            const orderedSongs = quartetOrder
+                .map(id => state.songs.find(s => s.id === id))
+                .filter(Boolean);
+            if (orderedSongs.length < 2) return;
+
+            state.history.push({
+                type: 'quartet',
+                snapshot: orderedSongs.map(s => ({
+                    id: s.id,
+                    elo: s.elo,
+                    matches: s.matches,
+                    wins: s.wins,
+                    ties: s.ties,
+                    losses: s.losses
+                })),
+                quartetIds: [...state.currentQuartet]
+            });
+            if (state.history.length > 30) state.history.shift();
+
+            // Alle 6 paarweisen Duelle (1>2, 1>3, 1>4, 2>3, 2>4, 3>4) in die Elo-Wertung einrechnen
+            for (let i = 0; i < orderedSongs.length; i++) {
+                for (let j = i + 1; j < orderedSongs.length; j++) {
+                    applyPairwiseElo(orderedSongs[i], orderedSongs[j], 1, 0.5);
+                }
+            }
+            orderedSongs.forEach(s => { s.matches++; });
+
+            state.totalDuels++;
+            quartetOrder = [];
+            saveState();
+
+            state.currentQuartet = pickNextQuartet();
+            renderQuartet();
+            updateProgressStats();
+            showToast('Platz 1–4 in die Rangliste übernommen');
+        }
+
+        function renderQuartet() {
+            stopPreview();
+            const grid = document.getElementById('quartet-grid');
+            const songs = state.currentQuartet
+                .map(id => state.songs.find(s => s.id === id))
+                .filter(Boolean);
+
+            const targetCount = songs.length;
+            const nextPlace = quartetOrder.length + 1;
+            const instr = document.getElementById('quartet-instruction');
+            const pill = document.getElementById('quartet-selection-pill');
+            const clearBtn = document.getElementById('btn-quartet-clear');
+            const submitBtn = document.getElementById('btn-quartet-submit');
+
+            pill.textContent = `${quartetOrder.length} / ${targetCount} vergeben`;
+            clearBtn.classList.toggle('hidden', quartetOrder.length === 0);
+            submitBtn.disabled = quartetOrder.length < Math.min(2, targetCount);
+
+            if (quartetOrder.length < targetCount) {
+                instr.innerHTML = `Vergib <span class="text-amber-300 font-bold">Platz ${nextPlace}</span>`;
+            } else {
+                instr.innerHTML = 'Alle Plätze vergeben – klicke auf <span class="text-amber-300 font-bold">Platzierung übernehmen</span>.';
+            }
+
+            const placeStyles = {
+                1: { ring: 'border-amber-400 bg-amber-950/25 ring-2 ring-amber-400/40', badge: 'bg-amber-400 text-black' },
+                2: { ring: 'border-emerald-400 bg-emerald-950/20 ring-2 ring-emerald-400/30', badge: 'bg-emerald-400 text-black' },
+                3: { ring: 'border-sky-400 bg-sky-950/20 ring-2 ring-sky-400/30', badge: 'bg-sky-400 text-black' },
+                4: { ring: 'border-rose-400 bg-rose-950/20 ring-2 ring-rose-400/30', badge: 'bg-rose-500 text-white' }
+            };
+
+            grid.innerHTML = songs.map((song) => {
+                const placeIndex = quartetOrder.indexOf(song.id);
+                const place = placeIndex !== -1 ? placeIndex + 1 : null;
+                const style = place ? placeStyles[place] : null;
+
+                return `
+                    <div class="flex flex-col gap-2">
+                        <button type="button" onclick="selectQuartetPlace(${song.id})" class="song-card group relative flex-1 flex flex-col text-left border ${style ? style.ring : 'border-zinc-800 bg-zinc-900/70 hover:border-amber-500/70'} rounded-2xl p-3.5 sm:p-4 cursor-pointer focus:outline-none">
+                            <div class="flex flex-row sm:flex-col items-center sm:items-start gap-3 w-full">
+                                <div class="w-16 h-16 sm:w-full sm:h-auto sm:aspect-square rounded-xl overflow-hidden shrink-0 shadow-lg border border-white/10">
+                                    ${getAlbumArtHTML(song)}
+                                </div>
+                                <div class="flex-1 min-w-0 w-full">
+                                    <div class="flex items-center justify-between gap-2 mb-1">
+                                        ${place
+                                            ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold ${style.badge}">Platz ${place}</span>`
+                                            : `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700/60">${song.year}</span>`}
+                                        <span class="text-[11px] text-zinc-500 font-mono">⏱ ${song.length}</span>
+                                    </div>
+                                    <h3 class="text-sm sm:text-base font-bold text-white leading-tight group-hover:text-amber-400 transition-colors line-clamp-2">${song.title}</h3>
+                                    <p class="text-xs text-zinc-400 mt-0.5 truncate">${song.album}</p>
+                                </div>
+                            </div>
+                            <div class="hidden sm:block mt-3 w-full py-2 rounded-xl ${place ? 'bg-zinc-800 text-white' : 'bg-zinc-800/70 group-hover:bg-amber-500 text-zinc-300 group-hover:text-black'} font-semibold text-xs text-center transition-colors">
+                                ${place ? `Platz ${place} (Klick zum Ändern)` : `Als Platz ${nextPlace} wählen`}
+                            </div>
+                        </button>
+                        <button type="button" data-preview-song-id="${song.id}" onclick="togglePreview(event, ${song.id})" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500/20 via-orange-500/20 to-rose-500/20 hover:from-amber-500/35 hover:via-orange-500/35 hover:to-rose-500/35 text-amber-200 border border-amber-500/40 hover:border-amber-400/70 shadow-lg shadow-amber-950/30 text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer">
+                            ▶ Hörprobe
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
         function vote(outcome) {
             const [leftId, rightId] = state.currentPair;
             const left = state.songs.find(s => s.id === leftId);
@@ -1102,6 +1550,7 @@
             if (!left || !right) return;
 
             state.history.push({
+                type: 'duel',
                 leftId, rightId, leftElo: left.elo, rightElo: right.elo,
                 leftStats: { m: left.matches, w: left.wins, t: left.ties, l: left.losses },
                 rightStats: { m: right.matches, w: right.wins, t: right.ties, l: right.losses }
@@ -1127,6 +1576,26 @@
         function undoLastVote() {
             if (!state.history.length) return;
             const last = state.history.pop();
+            if (last.type === 'quartet' && Array.isArray(last.snapshot)) {
+                last.snapshot.forEach(snap => {
+                    const song = state.songs.find(s => s.id === snap.id);
+                    if (song) {
+                        song.elo = snap.elo;
+                        song.matches = snap.matches;
+                        song.wins = snap.wins;
+                        song.ties = snap.ties;
+                        song.losses = snap.losses;
+                    }
+                });
+                state.totalDuels = Math.max(0, state.totalDuels - 1);
+                state.currentQuartet = last.quartetIds || state.currentQuartet;
+                quartetOrder = [];
+                saveState();
+                renderQuartet();
+                updateProgressStats();
+                showToast('Letzte Top-4-Wertung rückgängig gemacht');
+                return;
+            }
             const left = state.songs.find(s => s.id === last.leftId);
             const right = state.songs.find(s => s.id === last.rightId);
             if (left && right) {
@@ -1147,14 +1616,28 @@
         }
 
         function skipMatchup() {
-            nextMatchup();
+            if (state.battleMode === 'quartet') {
+                state.currentQuartet = pickNextQuartet();
+                quartetOrder = [];
+                renderQuartet();
+                updateProgressStats();
+            } else {
+                nextMatchup();
+            }
             showToast('Runde übersprungen');
         }
 
         function changeFilter() {
             state.filter = document.getElementById('album-filter').value;
             saveState();
-            nextMatchup();
+            if (state.battleMode === 'quartet') {
+                state.currentQuartet = pickNextQuartet();
+                quartetOrder = [];
+                renderQuartet();
+                updateProgressStats();
+            } else {
+                nextMatchup();
+            }
         }
 
         function renderBattle() {
@@ -1185,14 +1668,7 @@
             void arena.offsetWidth;
             arena.classList.add('animate-fade-in');
 
-            const pool = getFilteredPool();
-            const ratedCount = pool.filter(s => s.matches > 0).length;
-            const pct = Math.round((ratedCount / pool.length) * 100);
-            document.getElementById('duel-stats').textContent = `${state.totalDuels} Duelle absolviert`;
-            document.getElementById('coverage-stats').textContent = `${pct}% der Songs mindestens 1× bewertet (${ratedCount}/${pool.length})`;
-            document.getElementById('progress-bar').style.width = `${pct}%`;
-            document.getElementById('badge-count').textContent = state.totalDuels;
-            document.getElementById('btn-undo').disabled = state.history.length === 0;
+            updateProgressStats();
         }
 
         function renderRanking() {
@@ -1349,7 +1825,15 @@
             loadState();
             loadFriendsConfig();
             document.getElementById('album-filter').value = state.filter || 'ALL';
-            nextMatchup();
+            updateBattleModeUI();
+            if (state.battleMode === 'quartet') {
+                state.currentQuartet = pickNextQuartet();
+                quartetOrder = [];
+                renderQuartet();
+                updateProgressStats();
+            } else {
+                nextMatchup();
+            }
             if (friendsCfg.binId && friendsCfg.apiKey && friendsCfg.name) {
                 fetchGroupBin().then(() => {
                     if (groupFriendsData[friendsCfg.name]) applyFriendPayload(groupFriendsData[friendsCfg.name]);
